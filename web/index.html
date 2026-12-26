@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4b301b"><meta name="crown-build" content="classic-layout-v3"><title>Crowns of Dominion</title>
-<link rel="stylesheet" href="./styles.css?v=classic-v3">
+<meta name="theme-color" content="#4b301b"><meta name="crown-build" content="classic-layout-v4"><title>Crowns of Dominion</title>
+<link rel="stylesheet" href="./styles.css?v=classic-v4">
 </head>
 <body>
 <main class="game-shell">
@@ -13,7 +13,7 @@
     <span>▰ COMIDA <b id="food">66</b>/200</span><span>▤ MADEIRA <b id="wood">54</b>/200</span><span>◆ OURO <b id="gold">42</b>/200</span><span>▧ PEDRA <b id="stone">23</b>/200</span>
   </div>
   <div class="top-status"><span id="day-label">☀ DIA 1</span><span>⚔ INVASÕES: EM 10 NOITE(S)</span><span>♟ 7/6</span><span id="army">0/50</span><span>☻ 64%</span><span class="tax">IMPOSTO　10%</span></div>
-  <nav class="top-controls"><button id="pause-button">Ⅱ</button><button class="active">▶ 1X</button><button>▶▶ 2X</button><button id="help-button">? AJUDA</button><button>⚙ CONFIG.</button><button id="found-button">♜ JOGAR NO PC</button><button id="new-world">✦ NOVO MUNDO</button><button id="center-map">⛶ TELA CHEIA</button></nav>
+  <nav class="top-controls"><button id="pause-button" aria-pressed="false">Ⅱ PAUSAR</button><button id="speed-1" class="active" aria-pressed="true">▶ 1X</button><button id="speed-2" aria-pressed="false">▶▶ 2X</button><button id="help-button">? AJUDA</button><button id="settings-button">⚙ CONFIG.</button><button id="found-button">♜ JOGAR NO PC</button><button id="new-world">✦ NOVO MUNDO</button><button id="center-map">⌖ CENTRALIZAR</button><button id="fullscreen-button">⛶ TELA CHEIA</button></nav>
   <span id="clock-label" class="clock">00:00</span>
 </header>
 <section class="game-layout">
@@ -26,10 +26,10 @@
       <button class="build-item">▱ <span>SERRARIA</span><b>?</b><small>▤ 44</small></button>
       <button class="build-item">⚒ <span>MINA</span><b>?</b><small>▤ 33　◆ 22</small></button>
       <button class="build-item">▧ <span>DEPÓSITO</span><b>?</b><small>▤ 33</small></button>
-      <button class="build-item disabled">⚔ <span>QUARTEL</span><b>?</b><small>▤ 66　◆ 44</small></button>
+      <button class="build-item">⚔ <span>QUARTEL</span><b>?</b><small>▤ 66　◆ 44</small></button>
       <button class="build-item">♜ <span>TORRE DE DEFESA</span><b>?</b><small>▤ 44　◆ 33　◆ 22</small></button>
       <button class="build-item">▣ <span>MURO DE PEDRA</span><b>?</b><small>▧ 13</small></button>
-      <button class="build-item disabled">♛ <span>EDIFÍCIO ADMINISTRATIVO</span><b>?</b><small>▤ 88　◆ 66　◆ 44</small></button>
+      <button class="build-item disabled" disabled>♛ <span>EDIFÍCIO ADMINISTRATIVO</span><b>?</b><small>▤ 88　◆ 66　◆ 44</small></button>
       <button class="build-item">⚒ <span>CABANA DE CAÇA</span><b>?</b></button>
       <button class="build-item">⚓ <span>DOCA</span><b>?</b></button>
     </div>
@@ -43,7 +43,7 @@
     <div class="map-message">⚑ PARA ATRAVESSAR O MAR, CONSTRUA UMA DOCA NA PRAIA E FABRIQUE NAVIOS.</div>
   </div>
   <aside class="kingdom-panel">
-    <div class="tabs"><button class="selected">REINO</button><button>EXÉRCITO</button><button>DIPLOMACIA</button><button>♟ MERCADO</button></div>
+    <div class="tabs"><button class="selected" data-tab="reino">REINO</button><button data-tab="exercito">EXÉRCITO</button><button data-tab="diplomacia">DIPLOMACIA</button><button data-tab="mercado">♟ MERCADO</button></div>
     <div class="minimap"><div class="mini-island one"></div><div class="mini-island two"></div><div class="mini-island three"></div><div class="mini-island four"></div><div class="mini-view"></div></div>
     <h1 id="kingdom-title">VALDORIA</h1>
     <div class="stat-line"><span>♟ POPULAÇÃO</span><strong id="population">7 ALDEÕES + 0 SOLDADOS</strong></div>
@@ -61,10 +61,10 @@
     <div class="stat-line"><span>🌲 COLETA LIVRE</span><strong>ALDEÕES LIVRES: 7</strong></div>
     <button id="house-button" class="secondary-action" disabled>⌂ CONSTRUIR CASA</button>
     <span id="continent" hidden>—</span><span id="castle-level" hidden>—</span><span id="coords" hidden>X: — · Y: —</span><span id="season" hidden>PRIMAVERA</span>
-    <p id="action-note" class="action-note">Selecione uma área terrestre ampla no mapa.</p>
+    <p id="action-note" class="action-note">Selecione uma área terrestre ampla no mapa.</p><p id="tab-note" class="action-note" aria-live="polite">Visão geral do seu reino.</p>
   </aside>
 </section>
 </main>
 <div id="help-modal" class="modal hidden"><div class="modal-card"><button id="close-help" class="modal-close">×</button><div class="section-kicker">GUIA DO COMANDANTE</div><h2>Como jogar</h2><p>Explore o mundo arrastando o mapa. Use a roda do mouse para controlar o zoom.</p><p>Selecione uma região terrestre para fundar sua capital.</p></div></div>
-<script type="module" src="./src/main.js?v=classic-v3"></script>
+<script type="module" src="./src/main.js?v=classic-v4"></script>
 </body></html>
