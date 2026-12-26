@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <title>Crowns of Dominion</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="crown">♛</span><div><strong>CROWNS OF DOMINION</strong><small>Reinos nascem. Impérios permanecem.</small></div></div>
+      <div class="day-status"><span class="sun"></span><span id="day-label">DIA 1 · DIA</span><small id="clock-label">00:00</small></div>
+      <div class="top-actions"><button id="new-world" class="icon-button" title="Gerar novo mundo">↻ <span>Novo mundo</span></button><button id="help-button" class="icon-button" title="Controles">?</button></div>
+    </header>
+    <section class="game-layout">
+      <div class="map-frame">
+        <canvas id="world" aria-label="Mapa do mundo"></canvas>
+        <div class="map-hint"><span>⌖</span> Arraste para mover · Scroll para aproximar</div>
+        <div class="map-tools"><button id="zoom-out" aria-label="Diminuir zoom">−</button><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="center-map" aria-label="Centralizar mapa">◎</button></div>
+        <div id="toast" class="toast">Escolha um terreno fértil para fundar sua capital.</div>
+      </div>
+      <aside class="kingdom-panel">
+        <div class="panel-heading"><span class="panel-emblem">♜</span><div><small>SEU DOMÍNIO</small><h1 id="kingdom-name">Reino ainda não fundado</h1></div></div>
+        <div class="resources">
+          <div class="resource"><span class="resource-icon gold">◆</span><div><small>OURO</small><strong id="gold">120</strong></div></div>
+          <div class="resource"><span class="resource-icon food">✦</span><div><small>ALIMENTO</small><strong id="food">100</strong></div></div>
+          <div class="resource"><span class="resource-icon wood">♣</span><div><small>MADEIRA</small><strong id="wood">80</strong></div></div>
+          <div class="resource"><span class="resource-icon stone">⬟</span><div><small>PEDRA</small><strong id="stone">40</strong></div></div>
+        </div>
+        <div class="panel-divider"></div>
+        <section class="realm-info"><div class="section-kicker">VISÃO GERAL</div><div class="stat-line"><span>Castelo</span><strong id="castle-level">—</strong></div><div class="stat-line"><span>População</span><strong id="population">—</strong></div><div class="stat-line"><span>Exército</span><strong id="army">0 / 50</strong></div><div class="stat-line"><span>Continente</span><strong id="continent">—</strong></div></section>
+        <div class="panel-divider"></div>
+        <section class="actions"><div class="section-kicker">AÇÕES DO REINO</div><button id="found-button" class="primary-action">♛ &nbsp; FUNDAR REINO</button><button id="house-button" class="secondary-action" disabled>⌂ &nbsp; CONSTRUIR RESIDÊNCIA</button><p id="action-note" class="action-note">Selecione uma área terrestre ampla no mapa.</p></section>
+        <div class="panel-footer"><span class="online-dot"></span> MUNDO EM DESENVOLVIMENTO <small>v0.1 · navegador</small></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span>⌖ <b id="coords">X: — · Y: —</b></span><span>4 CONTINENTES</span><span>10 REINOS RIVAIS PREVISTOS</span><span id="season">PRIMAVERA</span></footer>
+  </main>
+  <div id="help-modal" class="modal hidden"><div class="modal-card"><button id="close-help" class="modal-close">×</button><div class="section-kicker">GUIA DO COMANDANTE</div><h2>Como jogar</h2><p>Explore o mundo arrastando o mapa. Use a roda do mouse para controlar o zoom.</p><p>Antes de fundar seu reino, selecione uma região terrestre. Depois da fundação, escolha construir residências para expandir seu domínio.</p><p class="muted">Esta é a primeira versão web jogável. Sistemas de aldeões, diplomacia, comércio, navios e combates serão adicionados nas próximas etapas.</p></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
