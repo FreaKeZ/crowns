@@ -123,7 +123,7 @@ func _draw_panel() -> void:
 		draw_string(font, Vector2(954, 258), "Castelo: nível %d/5" % kingdom.castle_level, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 		_draw_button(Rect2(954, 330, 286, 48), "CONSTRUIR RESIDÊNCIA")
 	draw_string(font, Vector2(954, 430), "INFORMAÇÕES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#e7d5a5"))
-	draw_multiline_string(font, Vector2(954, 474), message, HORIZONTAL_ALIGNMENT_LEFT, 286, 14, Color("#d6dce0"))
+	draw_multiline_string(font, Vector2(954, 474), message, HORIZONTAL_ALIGNMENT_LEFT, 286, 14, 0, Color("#d6dce0"))
 	draw_string(font, Vector2(954, 625), "R: novo mundo  |  ESC: cancelar", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#9eabb4"))
 	draw_string(font, Vector2(954, 652), "Ciclo dia/noite: 120 segundos", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#9eabb4"))
 
