@@ -45,7 +45,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			message = "Ação cancelada."
 			queue_redraw()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var pos: Vector2 = event.position
+		var mouse_event := event as InputEventMouseButton
+		var pos: Vector2 = mouse_event.position
 		if pos.x < PANEL_X:
 			var tile := Vector2i(floori((pos.x - MAP_ORIGIN.x) / TILE), floori((pos.y - MAP_ORIGIN.y) / TILE))
 			if tile.x >= 0 and tile.y >= 0 and tile.x < GameConfig.WORLD_COLUMNS and tile.y < GameConfig.WORLD_ROWS:
