@@ -4,7 +4,7 @@ const ui={day:document.querySelector("#day-label"),clock:document.querySelector(
 const TILE=18,COLS=112,ROWS=72,CONTINENTS=[{x:26,y:19,rx:12,ry:17,name:"Aurória"},{x:83,y:18,rx:11,ry:16,name:"Valdória"},{x:28,y:55,rx:16,ry:11,name:"Eldória"},{x:84,y:54,rx:16,ry:12,name:"Drakmor"}];
 let world=[],seed=0,selected=null,capital=null,buildings=[],resources={gold:120,food:100,wood:80,stone:40},day=1,night=false,elapsed=0,zoom=1,offset={x:0,y:0},drag=null,hover=null,buildMode=false,selectedBuild=null,gamePaused=false,timeScale=1;
 const rand=(n)=>{let x=Math.sin(n*127.1+seed*311.7)*43758.5453;return x-Math.floor(x)};
-function generateWorld(){day=1;night=false;elapsed=0;resources={gold:120,food:100,wood:80,stone:40};updateResourceUI();seed=Math.floor(Math.random()*999999);world=[];buildings=[];capital=null;selected=null;for(let y=0;y<ROWS;y++){let row=[];for(let x=0;x<COLS;x++){let continent=-1;for(let i=0;i<CONTINENTS.length;i++){let c=CONTINENTS[i],dx=(x-c.x)/c.rx,dy=(y-c.y)/c.ry,angle=Math.atan2(dy,dx),edge=1+.16*Math.sin(angle*3+i)+.10*Math.cos(angle*5+i*2)+(.5-rand(x*17+y*71+i*103))*.30;if(dx*dx+dy*dy<edge*edge){continent=i;break}}let land=continent>=0,roll=rand(x*37+y*131+continent*19),resource=land?(roll<.32?"forest":roll<.39?"stone":roll<.44?"ore":roll<.51?"food":""):"";row.push({land,continent,resource,variation:rand(x*83+y*29),beach:false});}world.push(row)}for(let y=1;y<ROWS-1;y++)for(let x=1;x<COLS-1;x++)if(world[y][x].land){for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++)if(!world[y+oy][x+ox].land)world[y][x].beach=true}centerCamera();ui.name.textContent="Reino ainda não fundado";ui.castle.textContent="—";ui.population.textContent="—";ui.army.textContent="0/50";ui.continent.textContent="—";ui.house.disabled=true;ui.found.disabled=false;selectedBuild=null;buildMode=false;ui.day.textContent="☀ DIA 1";notify("Novo mundo descoberto. Escolha um território para fundar sua capital.");draw()}
+function generateWorld(){day=1;night=false;elapsed=0;resources={gold:120,food:100,wood:80,stone:40};updateResourceUI();seed=Math.floor(Math.random()*999999);world=[];buildings=[];capital=null;selected=null;document.body.classList.remove("kingdom-founded");document.querySelectorAll(".build-item").forEach(b=>b.classList.remove("selected"));for(let y=0;y<ROWS;y++){let row=[];for(let x=0;x<COLS;x++){let continent=-1;for(let i=0;i<CONTINENTS.length;i++){let c=CONTINENTS[i],dx=(x-c.x)/c.rx,dy=(y-c.y)/c.ry,angle=Math.atan2(dy,dx),edge=1+.16*Math.sin(angle*3+i)+.10*Math.cos(angle*5+i*2)+(.5-rand(x*17+y*71+i*103))*.30;if(dx*dx+dy*dy<edge*edge){continent=i;break}}let land=continent>=0,roll=rand(x*37+y*131+continent*19),resource=land?(roll<.32?"forest":roll<.39?"stone":roll<.44?"ore":roll<.51?"food":""):"";row.push({land,continent,resource,variation:rand(x*83+y*29),beach:false});}world.push(row)}for(let y=1;y<ROWS-1;y++)for(let x=1;x<COLS-1;x++)if(world[y][x].land){for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++)if(!world[y+oy][x+ox].land)world[y][x].beach=true}centerCamera();ui.name.textContent="Reino ainda não fundado";ui.castle.textContent="—";ui.population.textContent="—";ui.army.textContent="0/50";ui.continent.textContent="—";ui.house.disabled=true;ui.found.disabled=false;selectedBuild=null;buildMode=false;ui.day.textContent="☀ DIA 1";notify("Novo mundo descoberto. Escolha um território para fundar sua capital.");draw()}
 function resize(){let r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function mapSize(){return{w:canvas.clientWidth,h:canvas.clientHeight}}
 function centerCamera(){let s=mapSize(),c=CONTINENTS[0],viewW=(c.rx*2+8)*TILE,viewH=(c.ry*2+8)*TILE;zoom=Math.max(.55,Math.min(1.35,Math.min(s.w/viewW,s.h/viewH)));offset={x:s.w/2-c.x*TILE*zoom,y:s.h/2-c.y*TILE*zoom}}
@@ -18,7 +18,7 @@ for(let b of buildings){let p=tileToScreen(b.x,b.y);ctx.fillStyle="#d6bd8a";ctx.
 if(hover&&hover.x>=0&&hover.y>=0&&hover.x<COLS&&hover.y<ROWS){let p=tileToScreen(hover.x,hover.y);ctx.strokeStyle="#ffffff66";ctx.lineWidth=1;ctx.strokeRect(p.x,p.y,step,step)}}
 function notify(text){ui.toast.textContent=text;ui.note.textContent=text}
 function updateCoords(t){if(t.x>=0&&t.y>=0&&t.x<COLS&&t.y<ROWS){ui.coords.textContent=`X: ${t.x} · Y: ${t.y}`;let c=world[t.y][t.x];if(c.land){let names=["Aurória","Valdória","Eldória","Drakmor"];ui.continent.textContent=names[c.continent]}}else ui.coords.textContent="X: — · Y: —"}
-function foundKingdom(){if(capital){notify("Seu reino já foi fundado.");return}if(!selected||!validSite(selected.x,selected.y)){notify("Selecione uma área terrestre ampla e fértil.");return}capital={...selected};ui.name.textContent="VALDORIA";ui.castle.textContent="Nível 1 / 5";ui.population.textContent="7 ALDEÕES + 0 SOLDADOS";ui.army.textContent="0 / 50";ui.continent.textContent=CONTINENTS[world[capital.y][capital.x].continent].name;ui.found.disabled=true;ui.house.disabled=false;notify("Seu reino foi fundado. Que comece a expansão!");draw()}
+function foundKingdom(){if(capital){notify("Seu reino já foi fundado.");return}if(!selected||!validSite(selected.x,selected.y)){notify("Selecione uma área terrestre ampla e fértil.");return}capital={...selected};document.body.classList.add("kingdom-founded");ui.name.textContent="VALDORIA";ui.castle.textContent="Nível 1 / 5";ui.population.textContent="7 ALDEÕES + 0 SOLDADOS";ui.army.textContent="0 / 50";ui.continent.textContent=CONTINENTS[world[capital.y][capital.x].continent].name;ui.found.disabled=true;ui.house.disabled=false;notify("Seu reino foi fundado. Que comece a expansão!");draw()}
 const BUILDINGS={
  "CASA":{key:"casa",cost:{wood:10,stone:5},population:2},
  "FAZENDA":{key:"fazenda",cost:{wood:18},production:{food:2}},
@@ -35,7 +35,8 @@ const BUILDINGS={
 const resourceNames={food:"comida",wood:"madeira",gold:"ouro",stone:"pedra"};
 function updateResourceUI(){
  for(const key of Object.keys(resources)){if(ui[key])ui[key].textContent=resources[key]}
- const stock=document.querySelector(".kingdom-panel .stat-line:nth-of-type(3) strong");
+ const lines=[...document.querySelectorAll(".kingdom-panel .stat-line")];
+ const stock=lines.find(line=>line.textContent.includes("ESTOQUE ATUAL"))?.querySelector("strong");
  if(stock)stock.textContent=`${resources.food} · ${resources.wood} · ${resources.gold} · ${resources.stone} / 200`;
 }
 function selectBuilding(button){
@@ -43,18 +44,20 @@ function selectBuilding(button){
  if(!label||!BUILDINGS[label])return;
  if(!capital){notify("Funde seu reino antes de construir.");return}
  selectedBuild=BUILDINGS[label];buildMode=true;
+ document.querySelectorAll(".build-item").forEach(b=>b.classList.toggle("selected",b===button));
  const cost=Object.entries(selectedBuild.cost).map(([k,v])=>`${v} ${resourceNames[k]}`).join(" e ");
  notify(`Selecione um terreno para ${label.toLowerCase()}. Custo: ${cost}.`);
 }
-function buildHouse(){selectBuilding({querySelector:()=>({textContent:"CASA"})})}
+function buildHouse(){const button=[...document.querySelectorAll(".build-item")].find(b=>b.querySelector("span")?.textContent.trim()==="CASA");if(button)selectBuilding(button)}
 
 function placeHouse(t){
  if(!buildMode||!selectedBuild)return false;
- const spec=selectedBuild;buildMode=false;selectedBuild=null;
+ const spec=selectedBuild;
  if(!world[t.y]?.[t.x]?.land||buildings.some(b=>b.x===t.x&&b.y===t.y)){notify("Local inválido ou já ocupado. Escolha outro terreno.");return true}
- if(spec.beach&&!world[t.y][t.x].beach){notify("A doca precisa ser construída em um terreno de praia.");return true}
+ if(spec.beach&&!world[t.y][t.x].beach){notify("A doca precisa ser construída em um terreno de praia. Selecione outro ponto da costa.");return true}
  const missing=Object.entries(spec.cost).filter(([k,v])=>resources[k]<v);
  if(missing.length){notify("Recursos insuficientes: "+missing.map(([k,v])=>`${v-resources[k]} ${resourceNames[k]}`).join(", ")+".");return true}
+ buildMode=false;selectedBuild=null;document.querySelectorAll(".build-item").forEach(b=>b.classList.remove("selected"));
  for(const [k,v] of Object.entries(spec.cost))resources[k]-=v;
  buildings.push({...t,type:spec.key,production:spec.production||{},population:spec.population||0});
  updateResourceUI();
@@ -72,7 +75,7 @@ document.querySelector("#zoom-in").onclick=()=>zoomAt(1.2,canvas.clientWidth/2,c
 document.querySelector("#zoom-out").onclick=()=>zoomAt(.83,canvas.clientWidth/2,canvas.clientHeight/2);
 document.querySelector("#center-map").onclick=()=>{centerCamera();draw();notify("Mapa centralizado.")};
 const newWorldButton=document.querySelector("#new-world");if(newWorldButton)newWorldButton.onclick=()=>{if(confirm("Criar um novo mundo? O reino atual será perdido."))generateWorld()};
-ui.found.onclick=foundKingdom;ui.house.onclick=buildHouse;
+ui.found.textContent="♜ FUNDAR REINO";ui.found.onclick=foundKingdom;ui.house.onclick=buildHouse;
 document.querySelectorAll(".build-item:not([disabled])").forEach(button=>button.addEventListener("click",()=>selectBuilding(button)));
 const pauseButton=document.querySelector("#pause-button");
 pauseButton.onclick=()=>{gamePaused=!gamePaused;pauseButton.textContent=gamePaused?"▶ CONTINUAR":"Ⅱ PAUSAR";pauseButton.setAttribute("aria-pressed",String(gamePaused));notify(gamePaused?"Jogo pausado.":"Jogo retomado.")};
@@ -83,7 +86,7 @@ document.querySelector("#fullscreen-button").onclick=async()=>{try{if(!document.
 document.querySelector("#settings-button").onclick=()=>notify("Configurações avançadas ainda não foram implementadas.");
 document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("selected",b===button));
- const messages={reino:"Visão geral do seu reino.",exercito:"Exército: recrutamento e movimentação ainda não implementados.",diplomacia:"Diplomacia: relações com outros reinos ainda não implementadas.",mercado:"Mercado: comércio ainda não implementado."};
+ const messages={reino:"Visão geral do seu reino.",exercito:"Painel demonstrativo: recrutamento, tropas e movimentação ainda precisam ser desenvolvidos.",diplomacia:"Painel demonstrativo: relações, alianças e conflitos ainda precisam ser desenvolvidos.",mercado:"Painel demonstrativo: compra, venda e rotas comerciais ainda precisam ser desenvolvidas."};
  document.querySelector("#tab-note").textContent=messages[button.dataset.tab];
 }));
 document.querySelector("#help-button").onclick=()=>document.querySelector("#help-modal").classList.remove("hidden");document.querySelector("#close-help").onclick=()=>document.querySelector("#help-modal").classList.add("hidden");document.querySelector("#help-modal").addEventListener("click",e=>{if(e.target.id==="help-modal")e.currentTarget.classList.add("hidden")});
