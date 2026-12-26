@@ -1,44 +1,70 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111923">
-  <title>Crowns of Dominion</title>
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b301b"><title>Crowns of Dominion</title>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="game-shell">
-    <header class="topbar">
-      <div class="brand"><span class="crown">♛</span><div><strong>CROWNS OF DOMINION</strong><small>Reinos nascem. Impérios permanecem.</small></div></div>
-      <div class="day-status"><span class="sun"></span><span id="day-label">DIA 1 · DIA</span><small id="clock-label">00:00</small></div>
-      <div class="top-actions"><button id="new-world" class="icon-button" title="Gerar novo mundo">↻ <span>Novo mundo</span></button><button id="help-button" class="icon-button" title="Controles">?</button></div>
-    </header>
-    <section class="game-layout">
-      <div class="map-frame">
-        <canvas id="world" aria-label="Mapa do mundo"></canvas>
-        <div class="map-hint"><span>⌖</span> Arraste para mover · Scroll para aproximar</div>
-        <div class="map-tools"><button id="zoom-out" aria-label="Diminuir zoom">−</button><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="center-map" aria-label="Centralizar mapa">◎</button></div>
-        <div id="toast" class="toast">Escolha um terreno fértil para fundar sua capital.</div>
-      </div>
-      <aside class="kingdom-panel">
-        <div class="panel-heading"><span class="panel-emblem">♜</span><div><small>SEU DOMÍNIO</small><h1 id="kingdom-name">Reino ainda não fundado</h1></div></div>
-        <div class="resources">
-          <div class="resource"><span class="resource-icon gold">◆</span><div><small>OURO</small><strong id="gold">120</strong></div></div>
-          <div class="resource"><span class="resource-icon food">✦</span><div><small>ALIMENTO</small><strong id="food">100</strong></div></div>
-          <div class="resource"><span class="resource-icon wood">♣</span><div><small>MADEIRA</small><strong id="wood">80</strong></div></div>
-          <div class="resource"><span class="resource-icon stone">⬟</span><div><small>PEDRA</small><strong id="stone">40</strong></div></div>
-        </div>
-        <div class="panel-divider"></div>
-        <section class="realm-info"><div class="section-kicker">VISÃO GERAL</div><div class="stat-line"><span>Castelo</span><strong id="castle-level">—</strong></div><div class="stat-line"><span>População</span><strong id="population">—</strong></div><div class="stat-line"><span>Exército</span><strong id="army">0 / 50</strong></div><div class="stat-line"><span>Continente</span><strong id="continent">—</strong></div></section>
-        <div class="panel-divider"></div>
-        <section class="actions"><div class="section-kicker">AÇÕES DO REINO</div><button id="found-button" class="primary-action">♛ &nbsp; FUNDAR REINO</button><button id="house-button" class="secondary-action" disabled>⌂ &nbsp; CONSTRUIR RESIDÊNCIA</button><p id="action-note" class="action-note">Selecione uma área terrestre ampla no mapa.</p></section>
-        <div class="panel-footer"><span class="online-dot"></span> MUNDO EM DESENVOLVIMENTO <small>v0.1 · navegador</small></div>
-      </aside>
-    </section>
-    <footer class="bottom-bar"><span>⌖ <b id="coords">X: — · Y: —</b></span><span>4 CONTINENTES</span><span>10 REINOS RIVAIS PREVISTOS</span><span id="season">PRIMAVERA</span></footer>
-  </main>
-  <div id="help-modal" class="modal hidden"><div class="modal-card"><button id="close-help" class="modal-close">×</button><div class="section-kicker">GUIA DO COMANDANTE</div><h2>Como jogar</h2><p>Explore o mundo arrastando o mapa. Use a roda do mouse para controlar o zoom.</p><p>Antes de fundar seu reino, selecione uma região terrestre. Depois da fundação, escolha construir residências para expandir seu domínio.</p><p class="muted">Esta é a primeira versão web jogável. Sistemas de aldeões, diplomacia, comércio, navios e combates serão adicionados nas próximas etapas.</p></div></div>
-  <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<main class="game-shell">
+<header class="topbar">
+  <div class="brand"><span class="crown">♛</span><div><strong>CROWNS OF DOMINION</strong><small>ESTRATÉGIA MEDIEVAL EM TEMPO REAL</small></div></div>
+  <div class="top-resources">
+    <span>▰ COMIDA <b id="food">66</b>/200</span><span>▤ MADEIRA <b id="wood">54</b>/200</span><span>◆ OURO <b id="gold">42</b>/200</span><span>▧ PEDRA <b id="stone">23</b>/200</span>
+  </div>
+  <div class="top-status"><span id="day-label">☀ DIA 1</span><span>⚔ INVASÕES: EM 10 NOITE(S)</span><span>♟ 7/6</span><span id="army">0/50</span><span>☻ 64%</span><span class="tax">IMPOSTO　10%</span></div>
+  <nav class="top-controls"><button id="pause-button">Ⅱ</button><button class="active">▶ 1X</button><button>▶▶ 2X</button><button id="help-button">? AJUDA</button><button>⚙ CONFIG.</button><button id="found-button">♜ JOGAR NO PC</button><button id="center-map">⛶ TELA CHEIA</button></nav>
+  <span id="clock-label" class="clock">00:00</span>
+</header>
+<section class="game-layout">
+  <aside class="build-panel">
+    <h2>CONSTRUIR</h2>
+    <div class="build-list">
+      <button class="build-item">⌂ <span>CASA</span><b>?</b><small>▤ 22</small></button>
+      <button class="build-item">🌱 <span>FAZENDA</span><b>?</b><small>▤ 33</small></button>
+      <button class="build-item">⚒ <span>MOINHO</span><b>?</b><small>▤ 44　◆ 22</small></button>
+      <button class="build-item">▱ <span>SERRARIA</span><b>?</b><small>▤ 44</small></button>
+      <button class="build-item">⚒ <span>MINA</span><b>?</b><small>▤ 33　◆ 22</small></button>
+      <button class="build-item">▧ <span>DEPÓSITO</span><b>?</b><small>▤ 33</small></button>
+      <button class="build-item disabled">⚔ <span>QUARTEL</span><b>?</b><small>▤ 66　◆ 44</small></button>
+      <button class="build-item">♜ <span>TORRE DE DEFESA</span><b>?</b><small>▤ 44　◆ 33　◆ 22</small></button>
+      <button class="build-item">▣ <span>MURO DE PEDRA</span><b>?</b><small>▧ 13</small></button>
+      <button class="build-item disabled">♛ <span>EDIFÍCIO ADMINISTRATIVO</span><b>?</b><small>▤ 88　◆ 66　◆ 44</small></button>
+      <button class="build-item">⚒ <span>CABANA DE CAÇA</span><b>?</b></button>
+      <button class="build-item">⚓ <span>DOCA</span><b>?</b></button>
+    </div>
+  </aside>
+  <div class="map-frame">
+    <canvas id="world" aria-label="Mapa do mundo"></canvas>
+    <div class="map-hint">⌖ Arraste para mover · Scroll para aproximar</div>
+    <div class="map-tools"><button id="zoom-out">−</button><button id="zoom-in">+</button></div>
+    <div id="toast" class="toast">Escolha um terreno fértil para fundar sua capital.</div>
+    <div class="map-banner">♛ <span id="kingdom-name">VALDORIA</span> FOI FUNDADO! CONSTRUA: CASA → FAZENDA → SERRARIA</div>
+    <div class="map-message">⚑ PARA ATRAVESSAR O MAR, CONSTRUA UMA DOCA NA PRAIA E FABRIQUE NAVIOS.</div>
+  </div>
+  <aside class="kingdom-panel">
+    <div class="tabs"><button class="selected">REINO</button><button>EXÉRCITO</button><button>DIPLOMACIA</button><button>♟ MERCADO</button></div>
+    <div class="minimap"><div class="mini-island one"></div><div class="mini-island two"></div><div class="mini-island three"></div><div class="mini-island four"></div><div class="mini-view"></div></div>
+    <h1 id="kingdom-title">VALDORIA</h1>
+    <div class="stat-line"><span>♟ POPULAÇÃO</span><strong id="population">7 ALDEÕES + 0 SOLDADOS</strong></div>
+    <div class="stat-line"><span>⌂ MORADIA</span><strong>6 VAGAS</strong></div>
+    <div class="stat-line"><span>▧ ESTOQUE ATUAL</span><strong>66 · 54 · 42 · 23 / 200</strong></div>
+    <div class="section-kicker">PROFISSÕES</div>
+    <div class="stat-line"><span>🌱 AGRICULTORES</span><strong>0</strong></div>
+    <div class="stat-line"><span>▱ LENHADORES</span><strong>0</strong></div>
+    <div class="stat-line"><span>⚒ MINERADORES</span><strong>0</strong></div>
+    <div class="stat-line"><span>⚒ CONSTRUTORES</span><strong>0</strong></div>
+    <div class="stat-line"><span>🏹 CAÇADORES</span><strong>0 — CONSTRUA A CABANA DE CAÇA</strong></div>
+    <div class="stat-line"><span>♨ PESCADORES</span><strong>0 — CONSTRUA A CABANA DE PESCA</strong></div>
+    <div class="stat-line"><span>🐟 PEIXES EM ESTOQUE</span><strong>NENHUM — PESQUE NA COSTA</strong></div>
+    <div class="stat-line"><span>▣ EMPREGADOS</span><strong>7 / 7</strong></div>
+    <div class="stat-line"><span>🌲 COLETA LIVRE</span><strong>ALDEÕES LIVRES: 7</strong></div>
+    <button id="house-button" class="secondary-action" disabled>⌂ CONSTRUIR CASA</button>
+    <span id="continent" hidden>—</span><span id="castle-level" hidden>—</span><span id="coords" hidden>X: — · Y: —</span><span id="season" hidden>PRIMAVERA</span>
+    <p id="action-note" class="action-note">Selecione uma área terrestre ampla no mapa.</p>
+  </aside>
+</section>
+</main>
+<div id="help-modal" class="modal hidden"><div class="modal-card"><button id="close-help" class="modal-close">×</button><div class="section-kicker">GUIA DO COMANDANTE</div><h2>Como jogar</h2><p>Explore o mundo arrastando o mapa. Use a roda do mouse para controlar o zoom.</p><p>Selecione uma região terrestre para fundar sua capital.</p></div></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
