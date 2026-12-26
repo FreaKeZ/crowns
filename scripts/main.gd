@@ -7,6 +7,8 @@ const PANEL_X := 930.0
 var world := WorldGenerator.new()
 var economy := EconomyManager.new()
 var kingdom := KingdomManager.new()
+var buildings := BuildingManager.new()
+var resources := ResourceManager.new()
 var selected_tile := Vector2i(-1, -1)
 var day_elapsed := 0.0
 var day_number := 1
@@ -16,6 +18,7 @@ var build_mode := ""
 
 func _ready() -> void:
 	world.generate()
+	resources.rebuild_from_world(world)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -33,6 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_R and not kingdom.founded:
 			world.generate()
+			resources.rebuild_from_world(world)
 			selected_tile = Vector2i(-1, -1)
 			message = "Novo mundo gerado. Escolha onde fundar."
 			queue_redraw()
@@ -49,8 +53,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					selected_tile = tile
 					message = "Local selecionado." if world.can_found(tile.x, tile.y) else "Escolha uma área terrestre mais ampla."
 				elif build_mode == "house":
-					if world.can_found(tile.x, tile.y) and economy.spend({"wood": 20, "gold": 10}):
-						message = "Construção residencial iniciada."
+					if buildings.place("house", tile, economy, world):
+						message = "Residência construída."
 					else:
 						message = "Não foi possível construir neste local."
 				queue_redraw()
@@ -118,7 +122,7 @@ func _draw_panel() -> void:
 		draw_string(font, Vector2(954, 258), "Castelo: nível %d/5" % kingdom.castle_level, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 		_draw_button(Rect2(954, 330, 286, 48), "CONSTRUIR RESIDÊNCIA")
 	draw_string(font, Vector2(954, 430), "INFORMAÇÕES", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#e7d5a5"))
-	draw_string(font, Rect2(954, 456, 290, 125), message, HORIZONTAL_ALIGNMENT_LEFT, 14, 14, Color("#d6dce0"), 4)
+	draw_multiline_string(font, Vector2(954, 474), message, HORIZONTAL_ALIGNMENT_LEFT, 286, 14, HORIZONTAL_ALIGNMENT_LEFT, 4)
 	draw_string(font, Vector2(954, 625), "R: novo mundo  |  ESC: cancelar", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#9eabb4"))
 	draw_string(font, Vector2(954, 652), "Ciclo dia/noite: 120 segundos", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#9eabb4"))
 
