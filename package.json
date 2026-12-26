@@ -1,0 +1,24 @@
+{
+  "name": "crowns-of-dominion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crowns of Dominion - medieval real-time strategy game",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "npx serve web",
+    "dist:win": "electron-builder --win portable",
+    "dist:win:nsis": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.crownsofdminion.game",
+    "productName": "Crowns of Dominion",
+    "directories": { "output": "dist" },
+    "files": ["web/**/*", "electron/**/*", "package.json"],
+    "win": { "target": ["portable"], "artifactName": "Crowns-of-Dominion-${version}-portable.${ext}" }
+  }
+}
